@@ -1,0 +1,83 @@
+// script.js
+document.addEventListener('DOMContentLoaded', () => {
+  // KPI romantis
+  const ctx = document.getElementById('kpiChart').getContext('2d');
+  const loveRange = document.getElementById('loveRange');
+  const loveVal = document.getElementById('loveVal');
+  let chart;
+
+  function renderChart(val) {
+    // Nilai sederhana yang menghubungkan kasih sayang dengan KPI
+    const happiness = Math.round(val);
+    const qualityTime = Math.max(0, 100 - (100 - val) * 0.6);
+    const responsiveness = Math.max(0, 40 + val * 0.6);
+
+    if (chart) chart.destroy();
+    chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Kebahagiaan', 'Kualitas Waktu', 'Responsif'],
+        datasets: [{
+          label: 'Nilai',
+          data: [happiness, qualityTime, responsiveness],
+          backgroundColor: [
+            'rgba(255, 105, 180, 0.8)',
+            'rgba(255, 192, 203, 0.8)',
+            'rgba(173, 216, 230, 0.8)'
+          ]
+        }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true, max: 120 } },
+        plugins: { legend: { display: false } },
+        responsive: true,
+        maintainAspectRatio: false
+      }
+    });
+  }
+
+  loveRange.addEventListener('input', () => {
+    loveVal.textContent = loveRange.value + '%';
+    renderChart(parseInt(loveRange.value, 10));
+  });
+
+  renderChart(parseInt(loveRange.value, 10));
+
+  // Interaksi tombol bunga untuk memunculkan pesan romantis
+  document.querySelectorAll('.flower').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const msg = btn.getAttribute('data-msg');
+      const el = document.getElementById('kepuasanMsg');
+      el.textContent = '💌 Pesan: ' + (msg || 'Indah sekali!')
+        + ' Semoga hari ini penuh kehangatan dan senyum.';
+    });
+  });
+
+  // Lihant saran romantis
+  document.getElementById('saranRomantis').addEventListener('click', () => {
+    const box = document.getElementById('romanticTips');
+    box.innerHTML = `
+      <div class="tip-card" style="margin-top:6px;padding:10px 12px;border-radius:8px;background:#2b1b2e;border:1px solid #3a2a3a;">
+        <strong>Tips Romantis:</strong>
+        <ul>
+          <li>Buat kejutan kecil: catat satu hal yang kamu hargai tentang pasangan dan berikan pada malam ini.</li>
+          <li>Ritual 5 menit: pelukan, ciuman singkat, dan ucapan terima kasih.</li>
+          <li>Foto momen-momen kecil hari ini untuk dibuat memori bersama.</li>
+        </ul>
+      </div>
+    `;
+  });
+
+  // Tambah perubahan (mingguan)
+  document.getElementById('tambahPerubahan').addEventListener('click', () => {
+    const ul = document.getElementById('perbaikanList');
+    const li = document.createElement('li');
+    li.textContent = 'Rencanakan kejutan mini: pesan suara manis di pagi hari.';
+    ul.appendChild(li);
+  });
+
+  // Mulai aktivitas: scroll ke Kepuasan
+  document.getElementById('startBtn').addEventListener('click', () => {
+    document.getElementById('kepuasan').scrollIntoView({ behavior: 'smooth' });
+  });
+});

@@ -1,0 +1,95 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Love System: Pacar Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="heart" aria-hidden="true">💖</span>
+      <span>Love System: Pacar Edition</span>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#kepuasan">Pemetaan Kepuasan</a>
+      <a href="#tugas">Analisis Tugas Cinta</a>
+      <a href="#hubungan">Perbaikan Hubungan</a>
+      <a href="#simulasi">Simulasi</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Merencanakan kebahagiaan bersama, dengan sentuhan romantis</h1>
+      <p>Gunakan prinsip sederhana WSE sebagai kerangka, tapi dibalut dengan kasih sayang.</p>
+      <button id="startBtn" class="btn">Mulai Aktivitas</button>
+    </div>
+  </section>
+
+  <main>
+    <section id="kepuasan" class="card-section">
+      <h2>Pemetaan Kepuasan Bersama</h2>
+      <div class="flower-grid" aria-label="Kepuasan pasangan">
+        <button class="flower" data-msg="Waktu berkualitas bersama membuat kita semakin dekat.">Waktu Berkualitas</button>
+        <button class="flower" data-msg="Komunikasi yang jujur memperkuat kepercayaan kita.">Komunikasi</button>
+        <button class="flower" data-msg="Kejutan kecil membawa senyum di pagi hari.">Kejutan</button>
+        <button class="flower" data-msg="Dukungan satu sama lain membuat segalanya lebih ringan.">Dukungan</button>
+      </div>
+      <div id="kepuasanMsg" class="notes" aria-live="polite"></div>
+    </section>
+
+    <section id="tugas" class="card-section">
+      <h2>Analisis Tugas Cinta (RACI Romantis)</h2>
+      <table aria-label="Matriks tugas cinta">
+        <thead><tr><th>Tugas</th><th>Who Initiates</th><th>Who Responds</th><th>Who Supports</th><th>Who Documents</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Rutinitas Pagi</td>
+            <td><input placeholder="Contoh: Kamu"></td>
+            <td><input placeholder="Contoh: Aku"></td>
+            <td><input placeholder="Contoh: Kita"></td>
+            <td><input placeholder="Contoh: Catatan kecil"></td>
+          </tr>
+          <tr>
+            <td>Kejutan Kecil</td>
+            <td><input placeholder="Contoh: Kamu"></td>
+            <td><input placeholder="Contoh: Aku"></td>
+            <td><input placeholder="Contoh: Kita"></td>
+            <td><input placeholder="Contoh: Foto/Video"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="btn" id="saranRomantis">Lihat Saran Romantis</button>
+      <div id="romanticTips" class="tips" aria-live="polite"></div>
+    </section>
+
+    <section id="hubungan" class="card-section">
+      <h2>Perbaikan Hubungan</h2>
+      <ul id="perbaikanList">
+        <li>Terapkan mini-ritual 5 menit malam hari (senyum, pelukan, ucapan terima kasih).</li>
+        <li>Tilkan daftar kejutan mingguan yang bisa dilakukan bersama.</li>
+      </ul>
+      <button class="btn" id="tambahPerubahan">Tambah Rencana</button>
+    </section>
+
+    <section id="simulasi" class="card-section">
+      <h2>Simulasi KPI Romantis</h2>
+      <div class="sim-controls">
+        <label>Nilai kasih sayang (%): <input type="range" id="loveRange" min="0" max="100" value="50" /></label>
+        <span id="loveVal">50%</span>
+      </div>
+      <canvas id="kpiChart" width="600" height="300" aria-label="Chart KPI Romantis"></canvas>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with love • untuk kamu dan pasangan</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
